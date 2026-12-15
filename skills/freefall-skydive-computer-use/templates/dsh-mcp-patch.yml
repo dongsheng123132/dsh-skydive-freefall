@@ -1,0 +1,12 @@
+# DSH MCP patch 示例：把 freefall 接成 MCP server
+# command 换成 `command -v freefall` 的绝对路径（通常在 <clone>/freefall/.venv/bin/freefall）
+- insert:
+    - id: freefall-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: freefall
+        transport: stdio
+        command: /Users/you/freefall/.venv/bin/freefall
+        args: ["mcp"]
+        startupTimeoutMs: 20000
+        failOnStartupError: false
