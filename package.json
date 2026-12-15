@@ -1,0 +1,46 @@
+{
+  "name": "dsh-skydive-freefall",
+  "version": "1.0.0",
+  "description": "Skydive-style computer use for DeepSeek Harness: two skills around the MIT open-source Freefall macOS agent (install, dry-run, MCP wiring via @deepseek-ai/dsh-mcp-client) plus a goal-loop skill.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills/",
+    "assets/",
+    "README.md",
+    "LICENSE",
+    "install.sh"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "skill",
+    "skydive",
+    "freefall",
+    "computer-use",
+    "macos",
+    "mcp",
+    "loop",
+    "goal-mode"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dongsheng123132/dsh-skydive-freefall.git"
+  },
+  "license": "MIT",
+  "author": "Shenzhen Benxiang Intelligent Technology Co., Ltd.",
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.1.0-rc.6 <0.3.0"
+  }
+}

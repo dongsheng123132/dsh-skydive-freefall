@@ -13,20 +13,25 @@
 
 ## Install (DSH)
 
+### Option A — as a DSH plugin (recommended)
+
 ```bash
-git clone https://github.com/dongsheng123132/dsh-skydive-freefall
-cd dsh-skydive-freefall
+dsh plugin --profile web add github:dongsheng123132/dsh-skydive-freefall
+# or from a local clone: dsh plugin --profile web add /abs/path/to/dsh-skydive-freefall
+```
+
+Restart DSH. The plugin (`index.js`) registers the two skills from `./skills/` with
+`@deepseek-ai/dsh-skill-filesystem` (bundled root, rank 600), so they appear in the
+skill catalog of a new session.
+
+### Option B — copy the skill folders (no plugin)
+
+```bash
+git clone https://github.com/dongsheng123132/dsh-skydive-freefall && cd dsh-skydive-freefall
 ./install.sh                 # copies the two skill folders into ~/.dsh/skills/
-# restart DSH (or start a new session) — skills are discovered at session start
 ```
 
-Manual install: `cp -R skills/* ~/.dsh/skills/`.
-
-Check that DSH sees them in the skill catalog (new session), or:
-
-```bash
-ls ~/.dsh/skills | grep -E 'freefall|skydive'
-```
+Use one option only (both would list each skill twice).
 
 ## Quick start for the computer-use skill
 
@@ -52,6 +57,13 @@ Full details: [`skills/freefall-skydive-computer-use/references/dsh-integration.
 - Asks only before what you can't undo: sending messages/email, deleting, payments, entering credentials. Passwords are never read.
 - MCP stays local; HTTP binds `127.0.0.1` and needs a bearer token.
 - Screen/voice frames go only to the model provider you chose — pick a local model (Ollama) if that is not acceptable.
+
+## Package layout (DSH plugin)
+
+- `index.js` — registers `skills/` as a bundled skill root (`@deepseek-ai/dsh-skill-filesystem`; `inject = ["skills", "agents"]`)
+- `cordis.patch.yml` — inserts plugin id/name `dsh-skydive-freefall`
+- `package.json` — `dsh.bundle.patch`, peer `@deepseek-ai/dsh-skill-filesystem`
+- `skills/` — the two SKILL.md trees
 
 ## Also on WorkBuddy
 
