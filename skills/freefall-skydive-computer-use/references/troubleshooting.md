@@ -20,3 +20,14 @@
 4. `freefall run --dry-run ...` → 输出合理？
 5. 再 `--live` 小任务
 6. 再 MCP：`freefall mcp`（stdio）或 HTTP 探活
+
+## 实测补充（2026-12-15，DSH / macOS 27.2）
+
+| 现象 | 处理 |
+|---|---|
+| `make doctor` 在 “Local OpenAI-compatible servers” 崩：`ImportError: Using SOCKS proxy, but the 'socksio' package is not installed` | 环境里有 `all_proxy=socks5://…`（本机 Clash）。清掉代理变量再跑：`env -u all_proxy -u ALL_PROXY -u NO_PROXY -u no_proxy -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY make doctor`（或 `pip install 'httpx[socks]'`） |
+| `make doctor` 崩 `httpx.InvalidURL: Invalid port: ':1]'` | `NO_PROXY` 里带 `[::1]`（方括号 IPv6），httpx 的 URL 解析不吃；`unset NO_PROXY` 后再跑 |
+| `freefall run --provider chatgpt:` → `Codex error: You've hit your usage limit …` | ChatGPT 套餐额度用尽（Codex CLI 报的）；换 `OPENROUTER_API_KEY` 等 provider，或等额度恢复；`--provider fake:demo` 不需要 key，可先验链路 |
+| `freefall mcp` 只回 initialize 不回 tools | stdio MCP 要先发 `notifications/initialized` 再 `tools/list`（标准 MCP 握手）。实测返回 9 个工具：freefall_observe / freefall_run_task / freefall_task_status / freefall_tasks / freefall_act / freefall_point / freefall_decide / freefall_stop / freefall_set_mode |
+
+**实测通过（本机）**：`make demo`（fake:demo，无 key）→ 1 turn / 5 commands / 全 "would post" / 无注入 ✅；`make doctor` 权限全 ok（Screen Recording / Input Monitoring / Post events / Accessibility / Microphone）；`freefall mcp` 握手 + 9 工具 ✅。
